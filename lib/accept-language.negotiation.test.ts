@@ -19,8 +19,8 @@ const DEFAULT = routing.defaultLocale;
 
 /**
  * next-intl's `getAcceptLanguageLocale`, transcribed from
- * `next-intl/dist/esm/development/middleware/resolveLocale.js` (4.14.5 —
- * re-read at that version, unchanged from 4.13.4).
+ * `next-intl/dist/esm/development/middleware/resolveLocale.js` (4.16.3 —
+ * re-read at that version, unchanged from 4.14.5).
  * Returns `undefined` when its matcher cannot decide — the case where the
  * middleware writes a cookie instead.
  */
@@ -117,10 +117,11 @@ const EXOTIC_HEADERS = [
  * Headers where the visitor is answered in a language other than the one they
  * are reading. Every entry is a tag no browser emits:
  *
- * - `ita` / `eng` / `und`: `@formatjs/intl-localematcher` canonicalises
- *   three-letter ISO 639-2 codes and `und`; our matcher only does subtag-prefix
- *   matching. (`deu` is absent because German is the default, so both sides land
- *   on `de` for it by coincidence rather than by agreement.)
+ * - `ita` / `eng`: `@formatjs/intl-localematcher` canonicalises three-letter
+ *   ISO 639-2 codes; our matcher only does subtag-prefix matching. (`deu` is
+ *   absent because German is the default, so both sides land on `de` for it by
+ *   coincidence rather than by agreement. `und` left this list with
+ *   intl-localematcher 0.10, which resolves it to the default as we do.)
  * - `en;q=hello`: `negotiator` drops a tag whose q will not parse, while we keep
  *   it at the RFC's default weight of 1.
  *
@@ -128,7 +129,7 @@ const EXOTIC_HEADERS = [
  * divergence *or* removes one of these fails this test and sends you back to
  * the reasoning in lib/i18n-server.ts.
  */
-const KNOWN_DIVERGENCES = ["und", "ita,de", "eng", "en;q=hello", "en;q=hello,de;q=0.9"];
+const KNOWN_DIVERGENCES = ["ita,de", "eng", "en;q=hello", "en;q=hello,de;q=0.9"];
 
 describe("matchAcceptLanguage vs next-intl's negotiation", () => {
   it("compares against the very copies next-intl resolves", () => {
